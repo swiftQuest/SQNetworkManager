@@ -1,0 +1,26 @@
+# Xcode build & derived data
+build/
+DerivedData/
+*.moved-aside
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# User-specific Xcode state & breakpoints
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcshareddata/IDETemplateMacros.plist
+xcshareddata/xcschemes/xcschememanagement.plist
+
+# CocoaPods / Swift Package Manager local state
+Pods/
+.swiftpm/
+.build/
+
+# macOS & editor files
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*~
