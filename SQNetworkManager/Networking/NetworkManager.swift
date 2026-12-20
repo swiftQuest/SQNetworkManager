@@ -24,7 +24,6 @@ final class NetworkManager{
             let (data, _) = try await session.data(from: url)
             return try JSONDecoder().decode(T.self, from: data)
         }catch{
-            print(error)
             throw URLError(.badServerResponse)
         }
     }
