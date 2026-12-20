@@ -11,7 +11,7 @@ import SwiftUI
 struct SQNetworkManagerApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            HomeView()
         }
     }
 }
