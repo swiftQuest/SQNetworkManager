@@ -8,7 +8,8 @@
 import SwiftUI
 
 struct HomeView: View {
-    let urlString = "https://dummyjson.com/products?limit=1"
+    let productListURL = "https://dummyjson.com/products?limit=1"
+   
     @State private var viewState: ViewState<[Product]> = .loading
     
     var body: some View {
@@ -36,30 +37,17 @@ struct HomeView: View {
         }
         .navigationTitle("Products")
         .task {
-            await getProducts(from: urlString)
+            await getProducts(from: productListURL)
         }
         .padding()
     }
     
     func getProducts(from urlString: String) async {
-        
-        viewState = .loading
-        guard let url = URL(string: urlString ) else{
-            viewState = .failed("Invalid URL.")
-            return
-        }
-        
         do{
-            let (data, _) = try await URLSession.shared.data(from: url)
-            
-            let productResponse = try JSONDecoder().decode(ProductResponse.self, from: data)
-            viewState = .loaded(productResponse.products)
-            
-            
+            let products:[Product] = try await NetworkManager.shared.getData(from: urlString)
+            viewState = .loaded(products)
         }catch{
-            print(error)
             viewState = .failed(error.localizedDescription)
-            
         }
     }
 }
